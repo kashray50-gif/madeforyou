@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Krithi</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffdee9, #b5fffc);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .flowers {
+        position: absolute;
+        font-size: 40px;
+        animation: float 8s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+        20% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    .message {
+        position: relative;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.7);
+        padding: 30px 50px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .message h1 {
+        font-size: 40px;
+        color: #e91e63;
+        margin: 0;
+    }
+
+    .message p {
+        font-size: 20px;
+        color: #444;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Message -->
+<div class="message">
+    <h1>🌸 This is for you, Krithi 🌸</h1>
+    <p>Made with love and flowers</p>
+</div>
+
+<!-- Floating Flowers -->
+<script>
+    const flowers = ["🌸", "🌺", "🌼", "🌷", "💐", "🌹"];
+
+    for (let i = 0; i < 40; i++) {
+        const flower = document.createElement("div");
+        flower.className = "flowers";
+        flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+        flower.style.fontSize = (25 + Math.random() * 30) + "px";
+        document.body.appendChild(flower);
+    }
+</script>
+
+</body>
+</html>
